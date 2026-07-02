@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Web Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .resume {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 34% 66%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ---------- SIDEBAR (Left) ---------- */
+        .sidebar {
+            background: #1e2a3a;
+            color: #f0f4f8;
+            padding: 40px 28px;
+        }
+
+        .profile h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .profile .tagline {
+            font-size: 14px;
+            font-weight: 500;
+            color: #8da4c4;
+            border-bottom: 2px solid #33445a;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8da4c4;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #33445a;
+            padding-bottom: 8px;
+        }
+
+        /* Contact / Skills / Languages */
+        .info-item {
+            margin-bottom: 22px;
+        }
+
+        .info-item p {
+            font-size: 14px;
+            font-weight: 400;
+            color: #d0d9e8;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+
+        .info-item p span {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .skill-tag {
+            background: #2a3a4e;
+            color: #e9eef5;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #2a3a4e;
+        }
+
+        .language-item:last-child {
+            border-bottom: none;
+        }
+
+        .language-item .lang {
+            color: #ffffff;
+            font-weight: 500;
+        }
+        .language-item .level {
+            color: #8da4c4;
+            font-size: 12px;
+        }
+
+        /* ---------- MAIN (Right) ---------- */
+        .main {
+            padding: 40px 40px 40px 32px;
+            background: #ffffff;
+        }
+
+        .main .section-title {
+            color: #1e2a3a;
+            border-bottom: 2px solid #eef2f7;
+            margin-top: 18px;
+        }
+
+        .main .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Summary */
+        .summary-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #3d4b5e;
+            margin-bottom: 6px;
+        }
+
+        /* Education */
+        .edu-item {
+            margin-bottom: 18px;
+        }
+
+        .edu-item .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2px;
+        }
+
+        .edu-item .degree {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e2a3a;
+        }
+
+        .edu-item .institute {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5b72;
+        }
+
+        .edu-item .date {
+            font-size: 13px;
+            font-weight: 500;
+            color: #76879e;
+        }
+
+        .edu-item .gpa {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e2a3a;
+            background: #f0f4fc;
+            padding: 2px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        /* Projects */
+        .project-item {
+            margin-bottom: 22px;
+        }
+
+        .project-item .project-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e2a3a;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .project-item .project-title span {
+            font-weight: 500;
+            font-size: 13px;
+            color: #76879e;
+        }
+
+        .project-item ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 4px;
+        }
+
+        .project-item ul li {
+            font-size: 14px;
+            color: #3d4b5e;
+            line-height: 1.6;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .project-item ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #1e2a3a;
+            font-weight: 700;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tech-tag {
+            background: #eef2f7;
+            color: #1e2a3a;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .resume {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                padding: 30px 24px;
+            }
+            .main {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+            <div class="profile">
+                <h1>Abhishek Amrut Kapse</h1>
+                <div class="tagline">Web Development Enthusiast</div>
+            </div>
+
+            <div class="info-item">
+                <div class="section-title">Contact</div>
+                <p><span>📍</span> Amravati, Maharashtra</p>
+                <p><span>📞</span> +91 9579949923</p>
+                <p><span>✉️</span> kapseabhishek50@email.com</p>
+                <p><span>🔗</span> www.linkedin.com/in/abhishek-kapse-ba8586386</p>
+                <p><span>🐙</span> github.com/kapseabhishek50-cyber</p>
+            </div>
+
+            <div class="info-item">
+                <div class="section-title">Technical Skills</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Express.js</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">DSA</span>
+                    <span class="skill-tag">Git & GitHub</span>
+                    <span class="skill-tag">REST APIs</span>
+                    <span class="skill-tag">HTML5 & CSS3</span>
+                    <span class="skill-tag">Bootstrap</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="section-title">Languages</div>
+                <div class="language-item"><span class="lang">English</span><span class="level">Conversational</span></div>
+                <div class="language-item"><span class="lang">Hindi</span><span class="level">Conversational</span></div>
+                <div class="language-item"><span class="lang">Marathi</span><span class="level">Conversational</span></div>
+            </div>
+        </div>
+
+        <!-- RIGHT MAIN -->
+        <div class="main">
+
+            <div class="section-title">Professional Summary</div>
+            <p class="summary-text">
+                <strong>B.E. Computer Science student</strong> (GPA: 8.45) with a strong foundation in 
+                <strong>Full-Stack Web Development</strong>. Proficient in building scalable backend services using 
+                <strong>Node.js, Express, and MongoDB</strong>, complemented by front-end skills in React, JavaScript, 
+                and Bootstrap. Passionate about writing clean code, solving algorithmic problems with <strong>DSA</strong>, 
+                and utilizing <strong>Git/GitHub</strong> for version control. Eager to apply technical expertise and 
+                problem-solving skills to deliver innovative web solutions as a Web Development Intern.
+            </p>
+
+            <div class="section-title">Education</div>
+
+            <div class="edu-item">
+                <div class="edu-header">
+                    <span class="degree">Bachelor of Engineering (CSE)</span>
+                    <span class="date">Sep 2024 — Present</span>
+                </div>
+                <div class="institute">HVPM College of Engineering & Technology, Amravati</div>
+                <span class="gpa">GPA: 8.45 / 10.0</span>
+            </div>
+
+            <div class="edu-item">
+                <div class="edu-header">
+                    <span class="degree">12th HSC (General Science)</span>
+                    <span class="date">Jul 2022 — Mar 2024</span>
+                </div>
+                <div class="institute">Narsamma Hirayya Arts Commerce & Science College</div>
+                <span class="gpa">Score: 72%</span>
+            </div>
+
+            <div class="edu-item">
+                <div class="edu-header">
+                    <span class="degree">10th SSC</span>
+                    <span class="date">Jun 2021 — Mar 2022</span>
+                </div>
+                <div class="institute">Saraswati Vidyalaya, Amravati</div>
+                <span class="gpa">Score: 79.20%</span>
+            </div>
+
+            <div class="section-title">Projects</div>
+
+            <div class="project-item">
+                <div class="project-title">
+                    WonderLust — Property Listing & Booking Platform
+                    
+                </div>
+                <ul>
+                    <li>Developed a dynamic property listing website utilizing <strong>Node.js, Express, and EJS</strong> for server-side rendering.</li>
+                    <li>Designed and managed a <strong>MongoDB</strong> database to store user listings, reviews, and booking data.</li>
+                    <li>Implemented secure <strong>RESTful APIs</strong> to handle CRUD operations for property management.</li>
+                    <li><em>Next Phase:</em> Transitioning the project to a full <strong>MERN stack</strong> (React + Redux) to enhance UI/UX and state management.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Express</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">EJS</span>
+                    <span class="tech-tag">REST APIs</span>
+                </div>
+            </div>
+
+        </div>
+        <!-- End Main -->
+
+    </div>
+    <!-- End Resume -->
+</body>
+</html>
